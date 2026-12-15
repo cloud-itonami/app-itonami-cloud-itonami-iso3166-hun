@@ -1,0 +1,111 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-hun
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hungarymarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-hun")
+  (:iri-base "https://itonami.cloud/ns/hungary-market-entry-compliance#")
+
+  (class :hungary-market-entry-compliance/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:hungary-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :hungary-market-entry-compliance/entityId)
+    (:required [:hungary-market-entry-compliance/entityId :hungary-market-entry-compliance/obligationCode :hungary-market-entry-compliance/regulatoryBasis :hungary-market-entry-compliance/enforcementSeverity :hungary-market-entry-compliance/mandatory :hungary-market-entry-compliance/lastReviewedAt])
+    (:invariant "adoszamVerified == false -> participant cannot advance beyond GATE-ADOSZAM")
+    (:meaning "Enforces that no MarketEntryParticipant may proceed past the ADOSZAM-REG governance gate without adoszamVerified being true."))
+
+  (class :hungary-market-entry-compliance/MarketEntryParticipant
+    (:extends [:kotoba/Resource])
+    (:implements [:hungary-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :hungary-market-entry-compliance/entityId)
+    (:required [:hungary-market-entry-compliance/entityId :hungary-market-entry-compliance/legalName :hungary-market-entry-compliance/adoszam :hungary-market-entry-compliance/adoszamVerified :hungary-market-entry-compliance/registrationDate :hungary-market-entry-compliance/jurisdictionIso3])
+    (:invariant "sourceUrl != null AND retrievedAt != null AND specBasisConfirmed == true")
+    (:meaning "Guarantees that every CulturalHeritageEntry has a non-null sourceUrl and retrievedAt timestamp, mirroring the statute.facts provenance disci"))
+
+  (class :hungary-market-entry-compliance/ProcurementPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:hungary-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :hungary-market-entry-compliance/entityId)
+    (:required [:hungary-market-entry-compliance/entityId :hungary-market-entry-compliance/phaseCode :hungary-market-entry-compliance/phaseLabel :hungary-market-entry-compliance/sequenceOrder :hungary-market-entry-compliance/gatingRequired :hungary-market-entry-compliance/estimatedDurationDays])
+    (:invariant "immutable == true -> no UPDATE or DELETE operations permitted")
+    (:meaning "Ensures that once an AuditLedgerRecord is written, it cannot be modified or deleted, preserving the integrity of the compliance audit trail."))
+
+  (class :hungary-market-entry-compliance/CulturalHeritageEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:hungary-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :hungary-market-entry-compliance/entityId)
+    (:required [:hungary-market-entry-compliance/entityId :hungary-market-entry-compliance/category :hungary-market-entry-compliance/nameHungarian :hungary-market-entry-compliance/nameEnglish :hungary-market-entry-compliance/sourceUrl :hungary-market-entry-compliance/retrievedAt :hungary-market-entry-compliance/specBasisConfirmed])
+    (:invariant "phase.gatingRequired == true -> all phase.gates must have approved audit records")
+    (:meaning "Prevents transition to any ProcurementPhase with gatingRequired == true unless all associated GovernanceGate approvals exist in the audit le"))
+
+  (class :hungary-market-entry-compliance/GovernanceGate
+    (:extends [:kotoba/Resource])
+    (:implements [:hungary-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :hungary-market-entry-compliance/entityId)
+    (:required [:hungary-market-entry-compliance/entityId :hungary-market-entry-compliance/gateCode :hungary-market-entry-compliance/gateLabel :hungary-market-entry-compliance/approverRole :hungary-market-entry-compliance/autoApprove :hungary-market-entry-compliance/auditTrailRequired])
+    (:invariant "CulturalHeritageEntry exists -> sourceUrl was fetched and read on retrievedAt")
+    (:meaning "Enforces the rule that no CulturalHeritageEntry may exist without a spec-basis from a cited source, preventing fabricated catalog entries."))
+
+  (class :hungary-market-entry-compliance/AuditLedgerRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hungary-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :hungary-market-entry-compliance/entityId)
+    (:required [:hungary-market-entry-compliance/entityId :hungary-market-entry-compliance/eventType :hungary-market-entry-compliance/actorId :hungary-market-entry-compliance/occurredAt :hungary-market-entry-compliance/payloadHash :hungary-market-entry-compliance/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable, append-only record in the compliance audit ledger capturing state transitions, decisions, and provenance for Hungarian market-entry activities."))
+
+  (relation :hungary-market-entry-compliance/participantObligation
+    (:from :hungary-market-entry-compliance/MarketEntryParticipant)
+    (:to :hungary-market-entry-compliance/ComplianceObligation)
+    (:foreign-key :hungary-market-entry-compliance/entityId))
+
+  (relation :hungary-market-entry-compliance/phaseGovernanceGate
+    (:from :hungary-market-entry-compliance/ProcurementPhase)
+    (:to :hungary-market-entry-compliance/GovernanceGate)
+    (:foreign-key :hungary-market-entry-compliance/entityId))
+
+  (relation :hungary-market-entry-compliance/gateAuditRecord
+    (:from :hungary-market-entry-compliance/GovernanceGate)
+    (:to :hungary-market-entry-compliance/AuditLedgerRecord)
+    (:foreign-key :hungary-market-entry-compliance/entityId))
+
+  (relation :hungary-market-entry-compliance/participantPhaseHistory
+    (:from :hungary-market-entry-compliance/MarketEntryParticipant)
+    (:to :hungary-market-entry-compliance/ProcurementPhase)
+    (:foreign-key :hungary-market-entry-compliance/entityId))
+
+  (action :hungary-market-entry-compliance/verify-adoszam-registration
+    (:target :hungary-market-entry-compliance/MarketEntryParticipant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates verification of the participant's Hungarian tax identification number (adoszam) against the NAV registry and updates the adoszamVerified flag accordingly."))
+
+  (action :hungary-market-entry-compliance/approve-governance-gate
+    (:target :hungary-market-entry-compliance/GovernanceGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an approval decision at the specified governance gate, creating an immutable audit ledger entry and enabling transition to the next procurement phase."))
+
+  (action :hungary-market-entry-compliance/advance-procurement-phase
+    (:target :hungary-market-entry-compliance/ProcurementPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the participant's procurement lifecycle to the next phase, contingent on all required governance gates being approved."))
+
+  (action :hungary-market-entry-compliance/register-culture-catalog-entry
+    (:target :hungary-market-entry-compliance/CulturalHeritageEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new entry to Hungary's national regional-culture catalog with mandatory source URL provenance and retrieved-at timestamp validation."))
+
+  (action :hungary-market-entry-compliance/flag-eu-establishment-missing
+    (:target :hungary-market-entry-compliance/MarketEntryParticipant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies the 'eu-establishment-missing' compliance flag to a participant, triggering remediation obligations and blocking cross-border procurement eligibility."))
+
+)
