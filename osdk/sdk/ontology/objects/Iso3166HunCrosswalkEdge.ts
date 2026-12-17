@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { Iso3166HunConceptNode } from './Iso3166HunConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -14,31 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CulturalHeritageEntry {
+export namespace Iso3166HunCrosswalkEdge {
   export type PropertyKeys =
-    | 'category'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'nameEnglish'
-    | 'nameHungarian'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'specBasisConfirmed'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166HunConceptNode>;
+  }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Category'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly category: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,15 +58,15 @@ export namespace CulturalHeritageEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +82,33 @@ export namespace CulturalHeritageEntry {
     /**
      *   property status: active
      *
-     *   display name: 'NameEnglish'
+     *   display name: 'MappingRelation'
      */
-    readonly nameEnglish: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NameHungarian'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nameHungarian: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecBasisConfirmed'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly specBasisConfirmed: $PropType['boolean'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace CulturalHeritageEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CulturalHeritageEntry, CulturalHeritageEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166HunCrosswalkEdge, Iso3166HunCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CulturalHeritageEntry.Props = keyof CulturalHeritageEntry.Props,
-  > = $Osdk.Instance<CulturalHeritageEntry, OPTIONS, K>;
+    K extends keyof Iso3166HunCrosswalkEdge.Props = keyof Iso3166HunCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166HunCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CulturalHeritageEntry.Props = keyof CulturalHeritageEntry.Props,
+    K extends keyof Iso3166HunCrosswalkEdge.Props = keyof Iso3166HunCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CulturalHeritageEntry extends $ObjectTypeDefinition {
+export interface Iso3166HunCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CulturalHeritageEntry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166HunCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CulturalHeritageEntry.ObjectSet;
-    props: CulturalHeritageEntry.Props;
-    linksType: CulturalHeritageEntry.Links;
-    strictProps: CulturalHeritageEntry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CulturalHeritageEntry';
-    description: "A catalogued entry in Hungary's national regional-culture catalog, covering national dishes, protected products, beverages, crafts, festivals, and heritage sites with cited provena";
-    displayName: 'Cultural Heritage Entry';
+    objectSet: Iso3166HunCrosswalkEdge.ObjectSet;
+    props: Iso3166HunCrosswalkEdge.Props;
+    linksType: Iso3166HunCrosswalkEdge.Links;
+    strictProps: Iso3166HunCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166HunCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-HUN concepts to external registries.';
+    displayName: 'ISO3166-HUN Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,22 +160,30 @@ export interface CulturalHeritageEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      sourceConcept: $ObjectMetadata.Link<Iso3166HunConceptNode, false>;
+    };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Category'
+       *   display name: 'CanonicalTargetId'
        */
-      category: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,15 +193,15 @@ export interface CulturalHeritageEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,33 +217,33 @@ export interface CulturalHeritageEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NameEnglish'
+       *   display name: 'MappingRelation'
        */
-      nameEnglish: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NameHungarian'
+       *   display name: 'OntologyVerificationState'
        */
-      nameHungarian: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'TargetConceptCode'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecBasisConfirmed'
+       *   display name: 'TargetSchemeCode'
        */
-      specBasisConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -239,21 +257,21 @@ export interface CulturalHeritageEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CulturalHeritageEntry';
+    rid: 'ri.Iso3166HunCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CulturalHeritageEntry = {
+export const Iso3166HunCrosswalkEdge = {
   type: 'object',
-  apiName: 'CulturalHeritageEntry',
+  apiName: 'Iso3166HunCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CulturalHeritageEntry',
+    rid: 'ri.Iso3166HunCrosswalkEdge',
   },
-} satisfies CulturalHeritageEntry & { internalDoNotUseMetadata: { rid: string } } as CulturalHeritageEntry;
+} satisfies Iso3166HunCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166HunCrosswalkEdge;
