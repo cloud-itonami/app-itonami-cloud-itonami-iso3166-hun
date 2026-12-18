@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceObligation } from './ComplianceObligation.js';
-import type { ProcurementPhase } from './ProcurementPhase.js';
+import type { Iso3166HunSchemeEntry } from './Iso3166HunSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MarketEntryParticipant {
+export namespace Iso3166HunReceipt {
   export type PropertyKeys =
-    | 'adoszam'
-    | 'adoszamVerified'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionIso3'
-    | 'legalName'
-    | 'registrationDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly obligations: ComplianceObligation.ObjectSet;
-    readonly phaseHistory: ProcurementPhase.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166HunSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Adoszam'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly adoszam: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AdoszamVerified'
-     */
-    readonly adoszamVerified: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace MarketEntryParticipant {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +70,39 @@ export namespace MarketEntryParticipant {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionIso3'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionIso3: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'ReceiptId'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace MarketEntryParticipant {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MarketEntryParticipant, MarketEntryParticipant.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166HunReceipt, Iso3166HunReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryParticipant.Props = keyof MarketEntryParticipant.Props,
-  > = $Osdk.Instance<MarketEntryParticipant, OPTIONS, K>;
+    K extends keyof Iso3166HunReceipt.Props = keyof Iso3166HunReceipt.Props,
+  > = $Osdk.Instance<Iso3166HunReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryParticipant.Props = keyof MarketEntryParticipant.Props,
+    K extends keyof Iso3166HunReceipt.Props = keyof Iso3166HunReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MarketEntryParticipant extends $ObjectTypeDefinition {
+export interface Iso3166HunReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MarketEntryParticipant';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166HunReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MarketEntryParticipant.ObjectSet;
-    props: MarketEntryParticipant.Props;
-    linksType: MarketEntryParticipant.Links;
-    strictProps: MarketEntryParticipant.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MarketEntryParticipant';
-    description: 'An entity (organization or individual) registered or seeking registration to participate in Hungarian public-sector procurement or cross-border EU market activities.';
-    displayName: 'Market-Entry Participant';
+    objectSet: Iso3166HunReceipt.ObjectSet;
+    props: Iso3166HunReceipt.Props;
+    linksType: Iso3166HunReceipt.Links;
+    strictProps: Iso3166HunReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166HunReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-HUN.';
+    displayName: 'ISO3166-HUN Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface MarketEntryParticipant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      obligations: $ObjectMetadata.Link<ComplianceObligation, true>;
-      phaseHistory: $ObjectMetadata.Link<ProcurementPhase, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166HunSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Adoszam'
+       *   display name: 'CanonicalTargetId'
        */
-      adoszam: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AdoszamVerified'
-       */
-      adoszamVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface MarketEntryParticipant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +205,39 @@ export interface MarketEntryParticipant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionIso3'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionIso3: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'ReceiptId'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface MarketEntryParticipant extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MarketEntryParticipant';
+    rid: 'ri.Iso3166HunReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MarketEntryParticipant = {
+export const Iso3166HunReceipt = {
   type: 'object',
-  apiName: 'MarketEntryParticipant',
+  apiName: 'Iso3166HunReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MarketEntryParticipant',
+    rid: 'ri.Iso3166HunReceipt',
   },
-} satisfies MarketEntryParticipant & { internalDoNotUseMetadata: { rid: string } } as MarketEntryParticipant;
+} satisfies Iso3166HunReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166HunReceipt;
